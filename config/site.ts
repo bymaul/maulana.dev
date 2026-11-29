@@ -39,11 +39,11 @@ export const socials: Social[] = [
 
 export const siteConfig = {
   title: 'Maulana Ahmad Aji Triadi',
-  description: 'I am a software engineer based in Yogyakarta, Indonesia.',
+  description: 'I am a full stack developer based in Yogyakarta, Indonesia.',
   url: 'https://maulana.dev',
   ogImage: '/images/og-image.png',
   author: 'Maulana',
   email: 'maulanaatriadi@gmail.com',
-  role: 'a software engineer from Yogyakarta, Indonesia.',
+  role: 'a full stack developer from Yogyakarta, Indonesia.',
   tagline: 'I build software that holds up, and I keep learning how to build it better.',
 };
