@@ -75,7 +75,7 @@
       @apply pointer-events-none select-none;
     }
 
-    &.rezising {
+    &.resizing {
       @apply z-1 transition-none will-change-[width,height];
     }
 

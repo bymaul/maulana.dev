@@ -1,6 +1,7 @@
 import { ArrowButtonLink } from '@/components/button-link';
 import Card from '@/components/card';
 import { siteConfig, socials } from '@/config/site';
+import { CANCEL_DRAG_CLASS, cn } from '@/lib/utils';
 
 export default function ContactCard() {
   return (
@@ -21,7 +22,10 @@ export default function ContactCard() {
             <a
               key={social.name}
               href={social.url}
-              className="cancel-drag inline-flex size-8 items-center justify-center rounded-full ring ring-gray-200/45 outline-hidden transition-all duration-300 hover:ring-2 focus-visible:ring-2 focus-visible:ring-gray-200/45 focus-visible:outline-hidden dark:ring-gray-200/30"
+              className={cn(
+                CANCEL_DRAG_CLASS,
+                'inline-flex size-8 items-center justify-center rounded-full ring ring-gray-200/45 outline-hidden transition-all duration-300 hover:ring-2 focus-visible:ring-2 focus-visible:ring-gray-200/45 focus-visible:outline-hidden dark:ring-gray-200/30',
+              )}
               aria-label={`My ${social.name}`}
               target="_blank"
               rel="noopener noreferrer"

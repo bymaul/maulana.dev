@@ -1,16 +1,10 @@
 'use client';
 
 import Card from '@/components/card';
+import { CANCEL_DRAG_CLASS, cn } from '@/lib/utils';
+import type { SpotifyData } from '@/lib/spotify';
 import { useEffect, useState } from 'react';
 import { FaSpotify } from 'react-icons/fa6';
-
-interface SpotifyData {
-  isPlaying: boolean;
-  title?: string;
-  artist?: string;
-  albumImageUrl?: string;
-  songUrl?: string;
-}
 
 const BAR_DURATIONS = [0.85, 0.62, 1.26, 0.85, 0.49, 1.26];
 
@@ -38,9 +32,10 @@ function Status({ isPlaying, light = false }: { isPlaying?: boolean; light?: boo
       )}
 
       <span
-        className={`hidden text-xs font-semibold tracking-wider uppercase sm:inline ${
-          light ? 'text-gray-200' : 'text-gray-500 dark:text-dark-400'
-        }`}
+        className={cn(
+          'hidden text-xs font-semibold tracking-wider uppercase sm:inline',
+          light ? 'text-gray-200' : 'text-gray-500 dark:text-dark-400',
+        )}
       >
         {isPlaying ? 'Now Playing' : 'Last Played'}
       </span>
@@ -51,13 +46,15 @@ function Status({ isPlaying, light = false }: { isPlaying?: boolean; light?: boo
 function SpotifyIcon({ isPlaying, small = false }: { isPlaying?: boolean; small?: boolean }) {
   return (
     <FaSpotify
-      className={`transition-all duration-500 ${small ? 'h-5 w-5' : 'h-6 w-6'} ${
+      className={cn(
+        'transition-all duration-500',
+        small ? 'h-5 w-5' : 'h-6 w-6',
         isPlaying
           ? 'animate-pulse text-[#1DB954]'
           : small
             ? 'text-gray-300 dark:text-dark-600'
-            : 'text-white/50'
-      }`}
+            : 'text-white/50',
+      )}
     />
   );
 }
@@ -72,19 +69,24 @@ function Loading() {
 }
 
 function SongInfo({ data, compact = false }: { data: SpotifyData; compact?: boolean }) {
-  const titleClass = compact ? 'text-xl text-gray-900 dark:text-white' : 'text-2xl text-white';
-
-  const artistClass = compact ? 'text-sm text-gray-600 dark:text-dark-300' : 'text-gray-300';
-
   return (
     <div className="min-w-0">
-      <h2 className={`truncate font-fraunces font-semibold ${titleClass}`} title={data.title}>
+      <h2
+        className={cn(
+          'truncate font-fraunces font-semibold',
+          compact ? 'text-xl text-gray-900 dark:text-white' : 'text-2xl text-white',
+        )}
+        title={data.title}
+      >
         {data.songUrl ? (
           <a
             href={data.songUrl}
             target="_blank"
             rel="nofollow noopener noreferrer"
-            className="cancel-drag rounded-sm ring-2 ring-transparent outline-hidden transition-all focus-visible:ring-2 focus-visible:ring-black/15 dark:focus-visible:ring-white/30"
+            className={cn(
+              CANCEL_DRAG_CLASS,
+              'rounded-sm ring-2 ring-transparent outline-hidden transition-all focus-visible:ring-2 focus-visible:ring-black/15 dark:focus-visible:ring-white/30',
+            )}
           >
             {data.title ?? 'Failed to load'}
           </a>
@@ -93,7 +95,13 @@ function SongInfo({ data, compact = false }: { data: SpotifyData; compact?: bool
         )}
       </h2>
 
-      <p className={`truncate font-medium ${artistClass}`} title={data.artist}>
+      <p
+        className={cn(
+          'truncate font-medium',
+          compact ? 'text-sm text-gray-600 dark:text-dark-300' : 'text-gray-300',
+        )}
+        title={data.artist}
+      >
         {data.artist ?? 'Spotify disconnected'}
       </p>
     </div>

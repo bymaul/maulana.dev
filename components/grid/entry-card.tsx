@@ -1,4 +1,5 @@
 import Card from '@/components/card';
+import { CANCEL_DRAG_CLASS, cn } from '@/lib/utils';
 import Link from 'next/link';
 
 interface EntryCardProps {
@@ -14,7 +15,7 @@ export default function EntryCard({ href, badge, title, description }: EntryCard
       <div className="relative z-10 flex h-full flex-col justify-between p-5 md:p-8">
         <div className="flex flex-col gap-3">
           <h2 className="font-fraunces text-2xl leading-tight font-semibold text-gray-900 dark:text-white">
-            <Link href={href} className="cancel-drag transition-colors">
+            <Link href={href} className={cn(CANCEL_DRAG_CLASS, 'transition-colors')}>
               {title}
             </Link>
           </h2>

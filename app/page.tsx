@@ -1,6 +1,6 @@
-import Container from '@/components/container';
 import EntriesGrid from '@/components/grid/entries-grid';
 import HomeGrid from '@/components/grid/home-grid';
+import Navbar from '@/components/navbar';
 import { siteConfig } from '@/config/site';
 import type { BaseMetadata, MDXData } from '@/lib/mdx';
 import { getAllPosts, getAllProjects } from '@/lib/mdx';
@@ -21,9 +21,10 @@ export default async function Main({ searchParams }: Props) {
 
   return (
     <>
-      <Container as="header" className="flex items-center justify-between py-0">
+      <Navbar />
+      <header>
         <h1 className="sr-only">{siteConfig.title}</h1>
-      </Container>
+      </header>
       <main className="py-8 pb-20">
         {view === 'home' ? (
           <HomeGrid />

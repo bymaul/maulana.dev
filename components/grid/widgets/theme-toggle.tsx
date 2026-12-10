@@ -2,7 +2,7 @@
 
 import Card from '@/components/card';
 import { useMounted } from '@/lib/hooks';
-import { cn } from '@/lib/utils';
+import { CANCEL_DRAG_CLASS, cn } from '@/lib/utils';
 import { useTheme } from 'next-themes';
 import { FaMoon, FaSun } from 'react-icons/fa6';
 
@@ -17,7 +17,10 @@ export default function ThemeToggle() {
   return (
     <Card className="group flex h-full flex-col items-center justify-center">
       <button
-        className="cancel-drag relative flex h-12 w-24 cursor-pointer items-center rounded-full bg-gray-200 p-1 shadow-inner outline-hidden transition-all duration-300 focus-visible:ring-2 focus-visible:ring-black/15 dark:bg-dark-800 dark:focus-visible:ring-white/20"
+        className={cn(
+          CANCEL_DRAG_CLASS,
+          'relative flex h-12 w-24 cursor-pointer items-center rounded-full bg-gray-200 p-1 shadow-inner outline-hidden transition-all duration-300 focus-visible:ring-2 focus-visible:ring-black/15 dark:bg-dark-800 dark:focus-visible:ring-white/20',
+        )}
         onClick={() => setTheme(isDark ? 'light' : 'dark')}
         aria-label="Toggle dark mode"
         aria-pressed={isDark}

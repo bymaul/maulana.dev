@@ -13,6 +13,8 @@ export function parseView(value: string | string[] | null | undefined): ViewId {
   return typeof value === 'string' && isViewId(value) ? value : 'home';
 }
 
+export const CANCEL_DRAG_CLASS = 'cancel-drag';
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

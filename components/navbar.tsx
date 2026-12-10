@@ -2,7 +2,7 @@
 
 import { cn, parseView, type ViewId } from '@/lib/utils';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Suspense, useLayoutEffect, useRef, useState } from 'react';
 
 const navItems: { name: string; path: string; viewId: ViewId }[] = [
@@ -11,19 +11,18 @@ const navItems: { name: string; path: string; viewId: ViewId }[] = [
   { name: 'Projects', path: '/?view=projects', viewId: 'projects' },
 ];
 
-const matchPath = (viewId: ViewId): string => (viewId === 'home' ? '/' : `/${viewId}`);
-
 function NavContent() {
-  const pathname = usePathname();
   const searchParams = useSearchParams();
   const view = parseView(searchParams.get('view'));
   const navRef = useRef<HTMLDivElement>(null);
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
 
   useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+
     const update = () => {
-      if (!navRef.current) return;
-      const el = navRef.current.querySelector<HTMLElement>('[data-active="true"]');
+      const el = nav.querySelector<HTMLElement>('[data-active="true"]');
       if (el) {
         setIndicator({ left: el.offsetLeft, width: el.offsetWidth });
       }
@@ -32,9 +31,9 @@ function NavContent() {
     update();
 
     const observer = new ResizeObserver(update);
-    observer.observe(navRef.current!);
+    observer.observe(nav);
     return () => observer.disconnect();
-  }, [pathname, view]);
+  }, [view]);
 
   return (
     <nav
@@ -50,10 +49,7 @@ function NavContent() {
       )}
 
       {navItems.map((item) => {
-        const match = matchPath(item.viewId);
-        const isActive =
-          (match !== '/' && pathname.startsWith(match)) ||
-          (pathname === '/' && view === item.viewId);
+        const isActive = view === item.viewId;
 
         return (
           <Link
@@ -78,12 +74,6 @@ function NavContent() {
 }
 
 export default function Navbar() {
-  const pathname = usePathname();
-
-  if (pathname !== '/') {
-    return null;
-  }
-
   return (
     <header className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
       <Suspense

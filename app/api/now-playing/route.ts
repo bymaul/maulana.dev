@@ -1,3 +1,4 @@
+import type { SpotifyCurrentPlayback, SpotifyData, SpotifyRecentlyPlayed } from '@/lib/spotify';
 import { NextResponse } from 'next/server';
 
 const {
@@ -18,7 +19,8 @@ const fetchSpotify = (url: string, token: string) =>
     cache: 'no-store',
   });
 
-const toJson = async (res: Response) => (res.ok && res.status !== 204 ? res.json() : null);
+const toJson = async <T>(res: Response): Promise<T | null> =>
+  res.ok && res.status !== 204 ? res.json() : null;
 
 const getAccessToken = async (): Promise<string | null> => {
   if (!id || !secret || !refresh) return null;
@@ -66,14 +68,14 @@ export async function GET() {
   }
 
   try {
-    const current = await toJson(
+    const current = await toJson<SpotifyCurrentPlayback>(
       await fetchSpotify('https://api.spotify.com/v1/me/player/currently-playing', token),
     );
     const track = current?.item;
 
     const recent = track
       ? null
-      : await toJson(
+      : await toJson<SpotifyRecentlyPlayed>(
           await fetchSpotify('https://api.spotify.com/v1/me/player/recently-played?limit=1', token),
         );
     const played = track ?? recent?.items?.[0]?.track;
@@ -82,16 +84,15 @@ export async function GET() {
       return notPlaying();
     }
 
-    return NextResponse.json(
-      {
-        isPlaying: track ? (current.is_playing ?? false) : false,
-        title: played.name,
-        artist: played.artists.map((a: { name: string }) => a.name).join(', '),
-        albumImageUrl: played.album.images[0]?.url || '',
-        songUrl: played.external_urls.spotify,
-      },
-      { headers: { 'Cache-Control': CACHE_CONTROL } },
-    );
+    const payload: SpotifyData = {
+      isPlaying: track ? (current?.is_playing ?? false) : false,
+      title: played.name,
+      artist: played.artists.map((artist) => artist.name).join(', '),
+      albumImageUrl: played.album.images[0]?.url || '',
+      songUrl: played.external_urls.spotify,
+    };
+
+    return NextResponse.json(payload, { headers: { 'Cache-Control': CACHE_CONTROL } });
   } catch {
     return NextResponse.json(
       { isPlaying: false },

@@ -1,4 +1,4 @@
-import ButtonLink from '@/components/button-link';
+import ButtonLink, { ArrowIcon } from '@/components/button-link';
 import Card from '@/components/card';
 import Container from '@/components/container';
 import GridItem from '@/components/grid/grid-item';
@@ -9,7 +9,6 @@ import { projectLayouts } from '@/config/grid';
 import { buildJsonLd, buildMetadata } from '@/lib/metadata';
 import { getAllProjects, getProjectBySlug } from '@/lib/mdx';
 import { notFound } from 'next/navigation';
-import { FaArrowRight } from 'react-icons/fa6';
 import Image from 'next/image';
 
 export const generateStaticParams = () =>
@@ -64,7 +63,7 @@ const ProjectPage = async ({ params }: { params: Promise<{ slug: string }> }) =>
                       className="inline-flex px-5 py-3 text-sm"
                     >
                       {link.name}
-                      <FaArrowRight className="-rotate-45 transition-transform duration-300 group-hover:rotate-0" />
+                      <ArrowIcon />
                     </ButtonLink>
                   ))}
                 </nav>

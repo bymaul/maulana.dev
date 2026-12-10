@@ -1,8 +1,7 @@
-import ButtonLink from '@/components/button-link';
+import ButtonLink, { ArrowIcon } from '@/components/button-link';
 import Card from '@/components/card';
 import { getFeaturedProject } from '@/lib/mdx';
 import Image from 'next/image';
-import { FaArrowRight } from 'react-icons/fa6';
 
 interface PreviewSlot {
   container: string;
@@ -86,7 +85,7 @@ export default function ProjectCard() {
             {project.metadata.title}
           </span>
           <span>
-            <FaArrowRight className="-rotate-45 transition-transform duration-300 group-hover:rotate-0" />
+            <ArrowIcon />
           </span>
         </ButtonLink>
       </div>

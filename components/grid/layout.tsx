@@ -1,7 +1,7 @@
 'use client';
 
 import { CONTAINER_WIDTH_CLASSES } from '@/components/container';
-import { cn } from '@/lib/utils';
+import { CANCEL_DRAG_CLASS, cn } from '@/lib/utils';
 import { Responsive, useContainerWidth, type ResponsiveGridLayoutProps } from 'react-grid-layout';
 import { absoluteStrategy } from 'react-grid-layout/core';
 
@@ -60,7 +60,7 @@ export default function GridLayout({ layouts, children }: GridLayoutProps) {
           dragConfig={{
             enabled: breakpoint === 'lg' || breakpoint === 'md',
             bounded: true,
-            cancel: '.cancel-drag',
+            cancel: `.${CANCEL_DRAG_CLASS}`,
           }}
           resizeConfig={{ enabled: false }}
           positionStrategy={absoluteStrategy}

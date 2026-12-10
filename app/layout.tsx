@@ -1,4 +1,3 @@
-import Navbar from '@/components/navbar';
 import { siteConfig } from '@/config/site';
 import { dmSans, fraunces } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
@@ -67,10 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
       >
         <ThemeProvider attribute="class">
-          <div className="relative z-10">
-            <Navbar />
-            {children}
-          </div>
+          <div className="relative z-10">{children}</div>
         </ThemeProvider>
         <Analytics />
       </body>

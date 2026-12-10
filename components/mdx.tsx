@@ -64,7 +64,7 @@ function RoundedImage({ src, alt, ...props }: ComponentPropsWithoutRef<typeof Im
       height={0}
       sizes="100vw"
       style={{ width: '100%', height: 'auto' }}
-      draggable="false"
+      draggable={false}
       {...props}
     />
   );

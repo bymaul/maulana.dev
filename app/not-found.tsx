@@ -1,6 +1,5 @@
-import ButtonLink from '@/components/button-link';
+import ButtonLink, { ArrowIcon } from '@/components/button-link';
 import Container from '@/components/container';
-import { FaArrowRight } from 'react-icons/fa6';
 
 export default function NotFound() {
   return (
@@ -10,7 +9,7 @@ export default function NotFound() {
         <h2 className="font-fraunces text-xl md:text-3xl">Page Not Found</h2>
         <p>That page doesn&apos;t exist.</p>
         <ButtonLink href="/" className="px-4 py-2">
-          <FaArrowRight className="-rotate-45 transition-transform duration-300 group-hover:-rotate-180" />
+          <ArrowIcon className="group-hover:-rotate-180" />
           Back to Home
         </ButtonLink>
       </div>

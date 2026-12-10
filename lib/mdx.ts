@@ -106,7 +106,10 @@ export const getPostBySlug = (slug: string): MDXData<PostMetadata> | undefined =
 export const getProjectBySlug = (slug: string): MDXData<ProjectMetadata> | undefined =>
   findBySlug(getAllProjects(), slug);
 
-export const getFeaturedPost = (): MDXData<PostMetadata> | null => findFeatured(getAllPosts());
+export const getFeaturedPost = cache((): MDXData<PostMetadata> | null =>
+  findFeatured(getAllPosts()),
+);
 
-export const getFeaturedProject = (): MDXData<ProjectMetadata> | null =>
-  findFeatured(getAllProjects());
+export const getFeaturedProject = cache((): MDXData<ProjectMetadata> | null =>
+  findFeatured(getAllProjects()),
+);
