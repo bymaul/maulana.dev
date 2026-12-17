@@ -1,9 +1,9 @@
 'use client';
 
 import Card from '@/components/card';
+import { useNowPlaying } from '@/lib/hooks';
+import type { Song } from '@/lib/spotify';
 import { CANCEL_DRAG_CLASS, cn } from '@/lib/utils';
-import type { SpotifyData } from '@/lib/spotify';
-import { useEffect, useState } from 'react';
 import { FaSpotify } from 'react-icons/fa6';
 
 const BAR_DURATIONS = [0.85, 0.62, 1.26, 0.85, 0.49, 1.26];
@@ -59,17 +59,26 @@ function SpotifyIcon({ isPlaying, small = false }: { isPlaying?: boolean; small?
   );
 }
 
-function Loading() {
+function Loading({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="h-6 w-3/4 animate-pulse rounded bg-gray-200 dark:bg-dark-700" />
-      <div className="h-4 w-1/2 animate-pulse rounded bg-gray-200 dark:bg-dark-700" />
+      <div
+        className={cn(
+          'w-3/4 animate-pulse rounded bg-gray-200 dark:bg-dark-700',
+          compact ? 'h-5' : 'h-6',
+        )}
+      />
+      <div
+        className={cn(
+          'w-1/2 animate-pulse rounded bg-gray-200 dark:bg-dark-700',
+          compact ? 'h-3' : 'h-4',
+        )}
+      />
     </div>
   );
 }
 
-function SongInfo({ data: playback, compact = false }: { data: SpotifyData; compact?: boolean }) {
-  const data = 'title' in playback ? playback : undefined;
+function SongInfo({ data, compact = false }: { data: Song | null; compact?: boolean }) {
   return (
     <div className="min-w-0">
       <h2
@@ -110,35 +119,9 @@ function SongInfo({ data: playback, compact = false }: { data: SpotifyData; comp
 }
 
 export default function NowPlayingCard() {
-  const [data, setData] = useState<SpotifyData | null>(null);
-
-  useEffect(() => {
-    const fetchNowPlaying = async () => {
-      if (document.hidden) return;
-
-      try {
-        const response = await fetch('/api/now-playing', {
-          cache: 'no-store',
-        });
-
-        setData(await response.json());
-      } catch {}
-    };
-
-    fetchNowPlaying();
-
-    const interval = setInterval(fetchNowPlaying, 30_000);
-    window.addEventListener('focus', fetchNowPlaying);
-
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('focus', fetchNowPlaying);
-    };
-  }, []);
-
+  const { data, isLoading } = useNowPlaying();
   const isPlaying = data?.isPlaying;
-  const image = data && 'albumImageUrl' in data ? data.albumImageUrl : null;
-  const backgroundImage = image ? `url(${image})` : undefined;
+  const backgroundImage = data?.albumImageUrl ? `url(${data.albumImageUrl})` : undefined;
 
   return (
     <Card className="group @container-size relative">
@@ -152,7 +135,7 @@ export default function NowPlayingCard() {
         </div>
 
         <div className="relative z-10 flex h-full flex-col justify-end p-6 text-white">
-          {!data ? <Loading /> : <SongInfo data={data} />}
+          {isLoading ? <Loading /> : <SongInfo data={data} />}
 
           <div className="mt-4 w-max rounded-full border border-white/15 bg-white/15 px-4 py-2 backdrop-blur-lg">
             <Status isPlaying={isPlaying} light />
@@ -165,24 +148,16 @@ export default function NowPlayingCard() {
           <SpotifyIcon isPlaying={isPlaying} small />
         </div>
 
-        {!data ? (
-          <div className="size-26 shrink-0 animate-pulse rounded-xl bg-gray-200 md:size-32 dark:bg-dark-700" />
-        ) : (
-          <div
-            className="size-26 shrink-0 rounded-xl bg-gray-200 bg-cover bg-center md:size-32 dark:bg-dark-700"
-            style={{ backgroundImage }}
-          />
-        )}
+        <div
+          className={cn(
+            'size-26 shrink-0 rounded-xl bg-gray-200 bg-cover bg-center md:size-32 dark:bg-dark-700',
+            isLoading && 'animate-pulse',
+          )}
+          style={{ backgroundImage }}
+        />
 
         <div className="flex min-w-0 flex-1 flex-col gap-4 pr-7">
-          {data ? (
-            <SongInfo data={data} compact />
-          ) : (
-            <div className="flex flex-col gap-2">
-              <div className="h-5 w-3/4 animate-pulse rounded bg-gray-200 dark:bg-dark-700" />
-              <div className="h-3 w-1/2 animate-pulse rounded bg-gray-200 dark:bg-dark-700" />
-            </div>
-          )}
+          {isLoading ? <Loading compact /> : <SongInfo data={data} compact />}
 
           <Status isPlaying={isPlaying} />
         </div>
