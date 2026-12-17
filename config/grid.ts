@@ -62,6 +62,40 @@ export const homeLayouts: Layouts = {
   ],
 };
 
+export function getEntriesLayouts(slugs: string[]): Layouts {
+  const ids = [...slugs, 'contact'];
+
+  function placeEntries(columnY: number[], h: number): LayoutItem[] {
+    return ids.map((i) => {
+      const y = Math.min(...columnY);
+      const column = columnY.indexOf(y);
+      columnY[column] += h;
+      return { i, x: column * 2, y, w: 2, h };
+    });
+  }
+
+  return {
+    lg: [
+      { i: 'description', x: 0, y: 0, w: 2, h: 1 },
+      { i: 'location', x: 2, y: 0, w: 1, h: 1 },
+      { i: 'theme', x: 3, y: 0, w: 1, h: 1 },
+      ...placeEntries([1, 1], 1),
+    ],
+    md: [
+      { i: 'description', x: 0, y: 0, w: 2, h: 2 },
+      { i: 'location', x: 2, y: 0, w: 2, h: 1 },
+      { i: 'theme', x: 0, y: 2, w: 2, h: 1 },
+      ...placeEntries([3, 1], 2),
+    ],
+    sm: [
+      { i: 'description', x: 0, y: 0, w: 2, h: 2 },
+      { i: 'location', x: 0, y: 2, w: 2, h: 1 },
+      { i: 'theme', x: 0, y: 5, w: 2, h: 1 },
+      ...placeEntries([7], 2),
+    ],
+  };
+}
+
 const projectGalleryLayout = (): LayoutItem[] => [
   { i: 'image-0', x: 0, y: 0, w: 2, h: 1 },
   { i: 'image-1', x: 2, y: 0, w: 1, h: 1 },

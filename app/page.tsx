@@ -2,7 +2,6 @@ import EntriesGrid from '@/components/grid/entries-grid';
 import HomeGrid from '@/components/grid/home-grid';
 import Navbar from '@/components/navbar';
 import { siteConfig } from '@/config/site';
-import type { BaseMetadata, MDXData } from '@/lib/mdx';
 import { getAllPosts, getAllProjects } from '@/lib/mdx';
 import { parseView } from '@/lib/utils';
 
@@ -10,14 +9,9 @@ type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-const toEntry = <T extends BaseMetadata>({ slug, metadata }: MDXData<T>) => ({ slug, metadata });
-
 export default async function Main({ searchParams }: Props) {
   const resolvedParams = await searchParams;
   const view = parseView(resolvedParams.view);
-
-  const posts = view === 'posts' ? getAllPosts().map(toEntry) : [];
-  const projects = view === 'projects' ? getAllProjects().map(toEntry) : [];
 
   return (
     <>
@@ -29,7 +23,7 @@ export default async function Main({ searchParams }: Props) {
         {view === 'home' ? (
           <HomeGrid />
         ) : (
-          <EntriesGrid view={view} posts={posts} projects={projects} />
+          <EntriesGrid view={view} entries={view === 'posts' ? getAllPosts() : getAllProjects()} />
         )}
       </main>
     </>
