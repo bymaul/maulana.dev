@@ -68,7 +68,8 @@ function Loading() {
   );
 }
 
-function SongInfo({ data, compact = false }: { data: SpotifyData; compact?: boolean }) {
+function SongInfo({ data: playback, compact = false }: { data: SpotifyData; compact?: boolean }) {
+  const data = 'title' in playback ? playback : undefined;
   return (
     <div className="min-w-0">
       <h2
@@ -76,9 +77,9 @@ function SongInfo({ data, compact = false }: { data: SpotifyData; compact?: bool
           'truncate font-fraunces font-semibold',
           compact ? 'text-xl text-gray-900 dark:text-white' : 'text-2xl text-white',
         )}
-        title={data.title}
+        title={data?.title}
       >
-        {data.songUrl ? (
+        {data?.songUrl ? (
           <a
             href={data.songUrl}
             target="_blank"
@@ -88,10 +89,10 @@ function SongInfo({ data, compact = false }: { data: SpotifyData; compact?: bool
               'rounded-sm ring-2 ring-transparent outline-hidden transition-all focus-visible:ring-2 focus-visible:ring-black/15 dark:focus-visible:ring-white/30',
             )}
           >
-            {data.title ?? 'Failed to load'}
+            {data.title}
           </a>
         ) : (
-          <span>{data.title ?? 'Failed to load'}</span>
+          <span>{data?.title ?? 'Failed to load'}</span>
         )}
       </h2>
 
@@ -100,9 +101,9 @@ function SongInfo({ data, compact = false }: { data: SpotifyData; compact?: bool
           'truncate font-medium',
           compact ? 'text-sm text-gray-600 dark:text-dark-300' : 'text-gray-300',
         )}
-        title={data.artist}
+        title={data?.artist}
       >
-        {data.artist ?? 'Spotify disconnected'}
+        {data?.artist ?? 'Spotify disconnected'}
       </p>
     </div>
   );
@@ -136,16 +137,13 @@ export default function NowPlayingCard() {
   }, []);
 
   const isPlaying = data?.isPlaying;
+  const image = data && 'albumImageUrl' in data ? data.albumImageUrl : null;
+  const backgroundImage = image ? `url(${image})` : undefined;
 
   return (
     <Card className="group @container-size relative">
       <div className="size-full [@container(max-height:200px)]:hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: data?.albumImageUrl ? `url(${data.albumImageUrl})` : undefined,
-          }}
-        />
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage }} />
 
         <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-black/10" />
 
@@ -172,9 +170,7 @@ export default function NowPlayingCard() {
         ) : (
           <div
             className="size-26 shrink-0 rounded-xl bg-gray-200 bg-cover bg-center md:size-32 dark:bg-dark-700"
-            style={{
-              backgroundImage: data.albumImageUrl ? `url(${data.albumImageUrl})` : undefined,
-            }}
+            style={{ backgroundImage }}
           />
         )}
 
