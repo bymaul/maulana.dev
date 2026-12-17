@@ -1,7 +1,7 @@
 import EntryCard from '@/components/grid/entry-card';
 import GridItem from '@/components/grid/grid-item';
 import GridLayout from '@/components/grid/layout';
-import { getGridItems } from '@/config/grid';
+import { entryWidgets } from '@/config/grid';
 import type { MDXData, PostMetadata, ProjectMetadata } from '@/lib/mdx';
 import type { ViewId } from '@/lib/utils';
 import { formatDate } from '@/lib/utils';
@@ -55,8 +55,6 @@ const baseLayouts = {
   ],
 };
 
-const baseItemIds = ['description', 'location', 'theme', 'contact'];
-
 const getBadgeText = (date?: string) => (date ? formatDate(date) : 'Post');
 
 export default function EntriesGrid({ view, posts, projects }: EntriesGridProps) {
@@ -64,13 +62,11 @@ export default function EntriesGrid({ view, posts, projects }: EntriesGridProps)
   const entries = isPosts ? posts : projects;
   const hrefBase = isPosts ? '/posts' : '/projects';
 
-  const baseItems = getGridItems()
-    .filter((item) => baseItemIds.includes(item.i))
-    .map(({ i, component: Widget }) => (
-      <GridItem key={i} id={i}>
-        <Widget />
-      </GridItem>
-    ));
+  const baseItems = entryWidgets.map(({ i, component: Widget }) => (
+    <GridItem key={i} id={i}>
+      <Widget />
+    </GridItem>
+  ));
 
   const ids = [...entries.map((e) => e.slug), 'contact'];
 

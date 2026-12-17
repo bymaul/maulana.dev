@@ -1,13 +1,14 @@
 'use client';
 
 import { CONTAINER_WIDTH_CLASSES } from '@/components/container';
+import type { LayoutBreakpoint } from '@/config/grid';
 import { CANCEL_DRAG_CLASS, cn } from '@/lib/utils';
 import { Responsive, useContainerWidth, type ResponsiveGridLayoutProps } from 'react-grid-layout';
 import { absoluteStrategy } from 'react-grid-layout/core';
 
 type GridLayoutProps = Readonly<Pick<ResponsiveGridLayoutProps, 'layouts' | 'children'>>;
 
-type Breakpoint = 'lg' | 'md' | 'sm' | 'xs' | 'xxs';
+type Breakpoint = LayoutBreakpoint | 'xs' | 'xxs';
 
 const breakpoints: Record<Breakpoint, number> = {
   lg: 1199,
